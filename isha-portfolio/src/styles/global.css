@@ -1,0 +1,199 @@
+/* ============================================================
+   GLOBAL STYLES & CSS VARIABLES
+   Color palette: warm cream / terracotta accent (light mode)
+                  deep charcoal / golden accent (dark mode)
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* ── Light Mode ── */
+  --bg: #F7F4EF;
+  --bg-alt: #EEEAE2;
+  --surface: #FFFFFF;
+  --surface-alt: #F0EDE6;
+  --text-primary: #1A1714;
+  --text-secondary: #5C5650;
+  --text-muted: #9A948C;
+  --accent: #C9622F;
+  --accent-light: #E8845A;
+  --accent-glow: rgba(201, 98, 47, 0.18);
+  --border: rgba(26, 23, 20, 0.1);
+  --shadow: 0 4px 24px rgba(26, 23, 20, 0.08);
+  --shadow-lg: 0 12px 48px rgba(26, 23, 20, 0.12);
+  --nav-bg: rgba(247, 244, 239, 0.85);
+}
+
+[data-theme="dark"] {
+  --bg: #141210;
+  --bg-alt: #1C1916;
+  --surface: #232019;
+  --surface-alt: #2A2723;
+  --text-primary: #F2EDE6;
+  --text-secondary: #A8A099;
+  --text-muted: #6B6560;
+  --accent: #E8845A;
+  --accent-light: #F0A07A;
+  --accent-glow: rgba(232, 132, 90, 0.2);
+  --border: rgba(242, 237, 230, 0.08);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.4);
+  --nav-bg: rgba(20, 18, 16, 0.88);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.65;
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: hidden;
+}
+
+/* ── Typography helpers ── */
+.display-font {
+  font-family: 'Fraunces', serif;
+}
+
+h1, h2, h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ── Section wrapper ── */
+.section {
+  padding: 100px 0;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ── Section heading ── */
+.section-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  color: var(--text-primary);
+  margin-bottom: 18px;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 560px;
+  line-height: 1.75;
+}
+
+/* ── Accent button ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  border-radius: 50px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: none;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px var(--accent-glow);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1.5px solid var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* ── Fade-in animation ── */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.65s ease forwards;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* ── Selection ── */
+::selection {
+  background: var(--accent-glow);
+  color: var(--accent);
+}
+
+/* ── Responsive helpers ── */
+@media (max-width: 768px) {
+  .section {
+    padding: 72px 0;
+  }
+}
